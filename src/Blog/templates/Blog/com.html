@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Commentaires - Mon Blog</title>
+    <link rel="stylesheet" href="{% static 'CSS/com.css' %}">
+</head>
+<body>
+    <main>
+        <div class="container">
+            <!-- Publication sans image -->
+            <div class="post no-image">
+                <div class="author-info">
+
+                    <span class="author-name">{{ post.auteur.user.username }} </span>
+                    <span class="post-date">     Il y a {{ post.date_pub|timesince }} minutes</span>
+                </div>
+                <div class="post-content">
+                    <p>{{ post.contenu }}</p>
+                </div>
+            </div>
+
+            <!-- Section des commentaires -->
+            <div class="comments-section">
+                <h2>Commentaires</h2>
+
+                <!-- Formulaire pour ajouter un commentaire -->
+                <form method="post">
+                    {% csrf_token %}
+                <div class="add-comment">
+                    <textarea placeholder="Ajouter un commentaire..." rows="4" name="comment"></textarea>
+                    <button class="submit-comment">Commenter</button>
+                </div>
+                    </form>
+
+                <!-- Liste des commentaires -->
+                <div class="comment-list">
+                    {% for comment in comments %}
+                    <div class="comment">
+                        <div class="comment-author">
+
+                            <span class="comment-author-name">{{comment.auteur.user }}</span>
+                            <span class="comment-date"> Il y a {{ comment.dat_comment|timesince }} minutes</span>
+                        </div>
+                        <div class="comment-content">
+                            <p>{{comment.comment}}</p>
+                        </div>
+                    </div>
+                    {% endfor %}
+
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

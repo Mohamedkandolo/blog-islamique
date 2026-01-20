@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+<center>
+  <h2>Signup</h2>
+
+  <form method="post">
+    {% csrf_token %}
+    <input type="text" name="nom" placeholder="Veuillez entrer votre nom"><br><br>
+    <input type="text" name="prenom" placeholder="Veuillez entrer votre prenom"><br><br>
+    <input type="email" name="mail" placeholder="Veuillez entrer votre mail"><br><br>
+    <input type="password" name="pass1" placeholder="Veuillez entrer votre mot de passe"><br><br>
+    <input type="password" name="pass2" placeholder="Veuillez entrer confirmer "><br><br>
+    <input type="submit" value="Singup">
+  </form>
+
+</center>
+
+</body>
+</html>

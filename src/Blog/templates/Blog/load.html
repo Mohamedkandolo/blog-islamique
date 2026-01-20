@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+<form method="post">
+    {% csrf_token %}
+    <h4>Qui est ton Dieu ?</h4><br>
+    <p>
+    <label >Allah <input type="radio" name = "case1" value="Allah"></label><br>
+    <label>Issa<input type="radio"  name = "case1" value="Issa"></label><br>
+    </p>
+
+    <h4>Que dis-tu de cet homme, le prophète Muhammad sws? </h4><br>
+    <p>
+    <label >C'est un Dieu <input type="radio" name = "case2" value="dieu"></label><br>
+    <label>c'est le fils de Dieu<input type="radio"  name = "case2" value="fils"></label><br>
+        <label>Le messager d'Allah<input type="radio"  name = "case2" value="nabi"></label><br>
+    </p>
+
+    <h4>Quelle est ta religion ? </h4><br>
+    <p>
+    <label >Islam <input type="radio" name = "case3" value="islam"></label ><br>
+    <label>Judaïsme<input type="radio"  name = "case3" value="juda"></label><br>
+        <label>Christianisme<input type="radio"  name = "case3" value="christ"></label><br>
+        <label>Autres <input type="radio"  name = "case1" value="autre"></label>
+    </p>
+    <input type="submit" value="Envoyer">
+
+
+
+</form>
+
+
+
+
+</body>
+</html>

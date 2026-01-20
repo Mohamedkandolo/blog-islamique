@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Blog - Accueil</title>
+    <link rel="stylesheet" href="{% static 'CSS/style.css' %}">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <h1>Blog Islamic</h1>
+            </div>
+            <form class="search-bar" method="post" action="{% url 'search' %}">
+                {% csrf_token %}
+                <input type="search" name="search" placeholder="Rechercher..." required>
+                <button type="submit">🔍</button>
+            </form>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <!-- Colonne principale pour les publications -->
+            <div class="main-content">
+                <!-- Section "Que souhaitez-vous demander ou partager" -->
+
+                <form class="ask-section" enctype="multipart/form-data" method="post">
+                    {% csrf_token %}
+                    <div class="ask-content">
+
+                        <textarea name="post" id="" cols="30" rows="10" placeholder="Que souhaitez-vous demander ou partager ?"></textarea><br>
+                        <input type="file" name="image" accept="image/*">
+                    </div>
+                    <div class="ask-actions">
+                        <button class="ask-button">Publier</button>
+                    </div>
+                </form>
+
+
+                <!-- Publications -->
+
+
+                <div>
+{% if pages %}
+                    {% for post in pages %}
+                    {% if post.image %}
+                        <div class="post">
+
+                            <div class="author-info">
+
+                                <span class="author-name">{{ post.auteur.user.username }}</span>
+                                <span class="post-date"> Il y a {{ post.date_pub|timesince }} minutes</span>
+                            </div>
+                            <div class="post-content">
+                                <p>{{ post.contenu }}</p>
+                                <img src="{{ post.image.url }}" alt="Image de la publication" class="post-image">
+                            </div>
+                    <div class="post-footer">
+                        <a href="{% url 'comment' post.id %}" class="comments-link">{{post.nbr_comment}} commentaires</a>
+                    </div>
+
+                </div>
+
+                    {% else %}
+
+                <div class="post no-image">
+                    <div class="author-info">
+
+                        <span class="author-name">{{ post.auteur.user.username }}</span>
+                        <span class="post-date"> Il y a {{ post.date_pub|timesince }} minutes</span>
+                    </div>
+                    <div class="post-content">
+                        <p>{{ post.contenu }}</p>
+                    </div>
+                    <div class="post-footer">
+                        <a href="{% url 'comment' post.id %}" class="comments-link"> {{ post.nbr_comment }}commentaires</a>
+                    </div>
+
+                </div>
+                    {% endif %}
+                    {% endfor %}
+
+
+
+
+            </div>
+                {% if pages.has_other_pages %}
+                    {% if pages.has_previous %}
+                        <a href="?page={{ pages.previous_page_number }}">Précédent</a><br>
+                    {% endif %}
+                    {% for num in pages.paginator.page_range %}
+                    {% if pages.number == num %}
+                       pages {{ num }}
+                    {% endif %}
+                    {% endfor %}
+                    {% if pages.has_next %}
+                        <a href="?page={{ pages.next_page.number }}">Suivant</a>
+                    {% endif %}
+{% else %}
+
+            <p>Aucune publication</p>
+{% endif %}
+{% endif %}
+
+
+            </div>
+
+
+            <!-- Colonne latérale pour les widgets -->
+            
+            </div>
+
+        </div>
+    </main>
+
+</body>
+</html>

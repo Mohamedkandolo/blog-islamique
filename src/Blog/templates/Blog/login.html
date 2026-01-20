@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+<center>
+  <h2>Login</h2>
+
+  <form method="post">
+    {% csrf_token %}
+    <input type="text" name="username" placeholder="Veuillez entrer votre username"><br><br>
+    <input type="password" name="password" placeholder="Veuillez entrer votre mot de passe"><br>
+    <input type="submit" value="Login"><a href="{% url 'signup' %}"> S'inscrire</a>
+  </form>
+
+</center>
+
+</body>
+</html>

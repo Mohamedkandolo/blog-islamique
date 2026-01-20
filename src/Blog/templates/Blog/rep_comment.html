@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+   <h5>{{comment.auteur.user }}</h5>
+   <p>{{comment.comment}}</p>
+
+
+   {% for reponse in reponses %}
+   <h5>{{reponse.auteur.user }}</h5>
+   <p>{{reponse.ansuer}}</p>
+  {% endfor %}
+
+
+<form method="post">
+    {% csrf_token %}
+
+    <textarea name="rep_comment" id="" cols="30" rows="10">
+
+    </textarea>
+    <input type="submit" value="Commenter">
+
+</form>
+
+</body>
+</html>

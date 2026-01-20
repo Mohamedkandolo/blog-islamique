@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<form enctype="multipart/form-data" method="post">
+        {% csrf_token %}
+        <label for="description">Description</label><br>
+        <textarea id="description" name="post"></textarea><br>
+        <label for="photo">Photo</label><br>
+        <input type="file" id="photo" name="image" accept="image/*"><br><br>
+        <button type="submit">Publier</button>
+      </form>
+
+</body>
+</html>
